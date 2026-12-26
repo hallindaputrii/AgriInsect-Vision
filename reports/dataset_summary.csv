@@ -1,0 +1,11 @@
+class,train,val,test,total
+bee,297,64,64,425
+beetle,256,55,55,366
+butterfly,297,64,64,425
+caterpillar,269,58,57,384
+dragonfly,307,66,66,439
+fly,251,53,54,358
+grasshopper,262,56,56,374
+ladybugs,277,60,59,396
+mantis,245,52,53,350
+moth,289,62,62,413

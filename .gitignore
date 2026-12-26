@@ -1,0 +1,16 @@
+data/raw/
+data/train_aug/
+data/split/train/
+data/split/val/
+data/split_*/
+__pycache__/
+.venv/
+.pdm-python
+*.pyc
+.ipynb_checkpoints/
+.github/modernize/
+*.h5
+.agents/
+.env
+.streamlit/secrets.toml
+*.zip

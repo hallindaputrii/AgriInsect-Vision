@@ -1,0 +1,31 @@
+[project]
+name = "uap-serangga"
+version = "0.2.0"
+description = "Klasifikasi citra serangga terkait ekosistem pertanian: CNN Baseline vs ResNet50 dengan Grad-CAM"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "tensorflow>=2.22",
+    "keras>=3.15",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "pillow",
+    "opencv-python-headless",
+    "matplotlib",
+    "streamlit>=1.50",
+]
+
+[dependency-groups]
+dev = ["ipykernel"]
+
+[tool.pdm]
+distribution = false
+
+[tool.pdm.scripts]
+prepare = "python -m src.pipeline.prepare_data"
+augment = "python -m src.pipeline.augment"
+train = "python -m src.pipeline.train"
+evaluate = "python -m src.pipeline.evaluate"
+check = "python -m src.pipeline.check_data"
+all.composite = ["prepare", "augment", "train", "evaluate"]
+app = "streamlit run streamlit_app.py"

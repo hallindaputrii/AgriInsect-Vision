@@ -1,0 +1,7 @@
+{
+  "best_epoch": 3,
+  "train_acc": 0.9817,
+  "val_acc": 0.9559,
+  "gap": 0.0258,
+  "verdict": "Fit baik: selisih train-validasi kecil dan akurasi memadai."
+}

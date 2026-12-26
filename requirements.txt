@@ -1,0 +1,11 @@
+# Untuk Streamlit Community Cloud (Linux). Versi keras harus sama atau lebih baru dari yang dipakai
+# saat model disimpan (Colab: keras 3.15), kalau tidak model gagal dibaca.
+tensorflow-cpu>=2.22
+keras>=3.15
+numpy
+pandas
+scikit-learn
+pillow
+opencv-python-headless
+matplotlib
+streamlit>=1.50

@@ -1,0 +1,11 @@
+Kelas,Gambar awal,Train asli,Augmentasi,Train akhir,Val,Test
+bee,425,297,703,1000,64,64
+beetle,366,256,744,1000,55,55
+butterfly,425,297,703,1000,64,64
+caterpillar,384,269,731,1000,58,57
+dragonfly,439,307,693,1000,66,66
+fly,358,251,749,1000,53,54
+grasshopper,374,262,738,1000,56,56
+ladybugs,396,277,723,1000,60,59
+mantis,350,245,755,1000,52,53
+moth,413,289,711,1000,62,62

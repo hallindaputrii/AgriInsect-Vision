@@ -1,0 +1,12 @@
+true,pred,count
+moth,butterfly,2
+fly,ladybugs,2
+beetle,ladybugs,2
+beetle,fly,1
+bee,moth,1
+bee,grasshopper,1
+caterpillar,moth,1
+fly,dragonfly,1
+grasshopper,mantis,1
+mantis,bee,1
+moth,grasshopper,1
