@@ -234,30 +234,30 @@ def game_tunggu(nama_model, arr):
 <style>
 body{margin:0;font-family:Georgia,serif;user-select:none}
 .k{background:#17301F;color:#EFE8D4;border-radius:14px;padding:12px;text-align:center}
-#a{position:relative;width:260px;height:260px;margin:8px auto;overflow:hidden;border:5px solid #FBF5E4;cursor:crosshair;touch-action:none}
+#a{position:relative;width:100%;max-width:250px;aspect-ratio:1;margin:8px auto;box-sizing:border-box;overflow:hidden;border:5px solid #FBF5E4;cursor:crosshair;touch-action:none}
 #a img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.3) sepia(.5)}
-#a #t{filter:none;clip-path:circle(52px at var(--x,50%) var(--y,50%))}
-#r{position:absolute;width:104px;height:104px;border:4px solid #D9A66A;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-#b{position:absolute;width:26px;height:26px;transition:left .7s,top .7s;cursor:pointer}
+#a #t{filter:none;clip-path:circle(21% at var(--x,50%) var(--y,50%))}
+#r{position:absolute;width:42%;height:42%;box-sizing:border-box;border:4px solid #D9A66A;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#b{position:absolute;width:38px;height:38px;padding:4px;transition:left .7s,top .7s;cursor:pointer}
 </style>
 <div class="k"><i>NAMA sedang mengamati...</i>
 <div id="a"><img src="data:image/jpeg;base64,FOTO"><img id="t" src="data:image/jpeg;base64,FOTO"><div id="r"></div>
 <svg id="b" viewBox="0 0 24 24" stroke="#FBF5E4" stroke-width="1.6" fill="#A94B2C"><path d="M7 9 2 6M7 13H1M8 17l-5 4M17 9l5-3M17 13h6M16 17l5 4M10 6 7 2M14 6l3-4"/><ellipse cx="12" cy="13" rx="6" ry="8"/><path d="M12 6v15"/></svg></div>
-<div id="s">Gerakkan lup, lalu tangkap serangga kecilnya. Tertangkap: 0</div></div>
+<div id="s" style="font-size:14px">Geser lup, ketuk serangganya. Skor: 0</div></div>
 <script>
 const a=document.getElementById("a"),t=document.getElementById("t"),r=document.getElementById("r"),b=document.getElementById("b");
 let n=0,diam=0,w=0;
 function lup(x,y){t.style.setProperty("--x",x+"px");t.style.setProperty("--y",y+"px");r.style.left=x+"px";r.style.top=y+"px";}
-a.onpointermove=e=>{const k=a.getBoundingClientRect();diam=Date.now()+1500;lup(e.clientX-k.left-5,e.clientY-k.top-5);};
-setInterval(()=>{w+=.04;if(Date.now()>diam)lup(125+80*Math.sin(w),125+70*Math.sin(w*1.7));},30);
-function pindah(){b.style.left=Math.random()*220+"px";b.style.top=Math.random()*220+"px";b.style.transform="rotate("+Math.random()*360+"deg)";}
-b.onpointerdown=()=>{document.getElementById("s").textContent="Tertangkap: "+(++n);pindah();};
+a.onpointerdown=a.onpointermove=e=>{const k=a.getBoundingClientRect();diam=Date.now()+1500;lup(e.clientX-k.left-5,e.clientY-k.top-5);};
+setInterval(()=>{w+=.04;if(Date.now()>diam){const m=a.clientWidth/2;lup(m+m*.6*Math.sin(w),m+m*.55*Math.sin(w*1.7));}},30);
+function pindah(){const m=Math.max(0,a.clientWidth-50);b.style.left=Math.random()*m+"px";b.style.top=Math.random()*m+"px";b.style.transform="rotate("+Math.random()*360+"deg)";}
+b.onpointerdown=()=>{document.getElementById("s").textContent="Skor: "+(++n);pindah();};
 pindah();setInterval(pindah,1200);
 </script>""".replace("NAMA", nama_model).replace("FOTO", foto)
     if hasattr(st, "iframe"):
-        st.iframe(html, height=350)
+        st.iframe(html, height=370)
     else:  # Streamlit lama
-        st.components.v1.html(html, height=350)
+        st.components.v1.html(html, height=370)
 
 
 def show_result(kind, arr, with_cam, true_cls=None, threshold=0.0, alpha=0.45):
