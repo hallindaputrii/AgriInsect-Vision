@@ -41,7 +41,7 @@ Tujuan proyek ini:
 
 ## Dataset
 
-Sumber: _100 kinds of animals' dataset for recognition_ (ScienceDB), ISI_LINK_DATASET. Dari dataset tersebut diambil 10 kelas serangga, total **3.930 gambar**.
+Sumber: _100 kinds of animals' dataset for recognition_ (ScienceDB), (https://www.scidb.cn/en/detail?dataSetId=e2ebd46cb1304a82bab54a8873cb3004#p2). Dari dataset tersebut diambil 10 kelas serangga, total **3.930 gambar**.
 
 Data dibagi 70% train, 15% validasi, dan 15% test (590 gambar). Jumlah per kelas tidak disamakan, berkisar 350 sampai 439 gambar.
 
