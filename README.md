@@ -1,218 +1,333 @@
-# Klasifikasi Citra Serangga Terkait Ekosistem Pertanian
+# Klasifikasi Citra Serangga di Lahan Pertanian Menggunakan CNN Baseline dan ResNet50 dengan Interpretasi Grad-CAM
 
-Analisis perbandingan **CNN Baseline** dan **ResNet50** untuk mengenali 10 jenis serangga,
-dilengkapi interpretasi **Grad-CAM** dan aplikasi web **Streamlit**.
+Proyek Ujian Akhir Praktikum Machine Learning, Informatika, Universitas Muhammadiyah Malang.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](LINK_STREAMLIT_KAMU)
+[![Buka di Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://agriinsect-vision-fbgxuqor78acnjcqkfh8pk.streamlit.app/)
 
-## Konteks akademik
+**Live demo:** https://agriinsect-vision-fbgxuqor78acnjcqkfh8pk.streamlit.app/
 
-- Mata kuliah: Machine Learning (Semester 7)
-- Institusi: Universitas Muhammadiyah Malang
-- Jenis tugas: Ujian Akhir Praktikum (UAP)
-- Penyusun: Senyiur Putri Hallinda
+## Daftar Isi
 
-## Ringkasan
+- [Deskripsi Proyek](#deskripsi-proyek)
+- [Latar Belakang dan Tujuan](#latar-belakang-dan-tujuan)
+- [Dataset](#dataset)
+- [Sepuluh Kelas Serangga](#sepuluh-kelas-serangga)
+- [Preprocessing dan Augmentasi](#preprocessing-dan-augmentasi)
+- [Alur Pengerjaan](#alur-pengerjaan)
+- [Teknologi](#teknologi)
+- [Model](#model)
+- [Hasil dan Analisis](#hasil-dan-analisis)
+- [Grad-CAM](#grad-cam)
+- [Fitur Aplikasi](#fitur-aplikasi)
+- [Cara Menggunakan Aplikasi](#cara-menggunakan-aplikasi)
+- [Instalasi dan Menjalankan](#instalasi-dan-menjalankan)
+- [Live Demo](#live-demo)
+- [Struktur Folder](#struktur-folder)
 
-Serangga di lahan pertanian punya peran berbeda: ada yang membantu penyerbukan, ada predator
-alami hama, dan ada yang justru menjadi hama. Proyek ini melatih dua model untuk mengenali
-10 kelompok serangga, lalu membandingkan keduanya dari sisi akurasi, kecenderungan overfitting,
-dan jenis kesalahan yang dibuat. Grad-CAM dipakai untuk melihat bagian gambar yang dilihat model.
+## Deskripsi Proyek
 
-|                            | CNN Baseline  | ResNet50      |
-| -------------------------- | ------------- | ------------- |
-| Akurasi data test          | 68,35%        | **91,13%**    |
-| Macro F1                   | 0,681         | **0,911**     |
-| Akurasi train / validasi   | 76,1% / 68,1% | 96,0% / 91,5% |
-| Selisih train dan validasi | 8,0%          | 4,5%          |
-| Parameter                  | 4,85 juta     | 24,11 juta    |
-| Waktu per gambar           | 27,0 ms       | 37,6 ms       |
+Aplikasi web untuk mengenali 10 kelompok serangga dari foto dan menampilkan perannya di lahan pertanian. Dua model dibandingkan, yaitu CNN yang dilatih dari nol dan ResNet50 dengan transfer learning. Grad-CAM dipakai untuk melihat bagian gambar yang memengaruhi prediksi.
+
+## Latar Belakang dan Tujuan
+
+Di lahan pertanian, tidak semua serangga merugikan. Ada yang membantu penyerbukan, ada yang memangsa hama, dan ada yang merusak tanaman. Kalau salah mengenali, serangga yang bermanfaat bisa ikut dibasmi.
+
+Tujuan proyek ini:
+
+1. Membangun model klasifikasi citra untuk 10 kelompok serangga.
+2. Membandingkan performa CNN Baseline dan ResNet50.
+3. Menjelaskan prediksi model dengan Grad-CAM.
+4. Menyajikan hasilnya dalam aplikasi web yang mudah dipakai.
 
 ## Dataset
 
-- Sumber: [100 kinds of animals' dataset for recognition (ScienceDB)](https://www.scidb.cn/en/detail?dataSetId=e2ebd46cb1304a82bab54a8873cb3004#p2)
-- Diambil 10 kelas dari 100 kelas hewan yang ada, dikelompokkan menurut perannya di lahan pertanian:
+Sumber: _100 kinds of animals' dataset for recognition_ (ScienceDB), ISI_LINK_DATASET. Dari dataset tersebut diambil 10 kelas serangga, total **3.930 gambar**.
 
-| Peran         | Kelas                                                                                     |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| Penyerbuk     | bee (lebah), butterfly (kupu-kupu)                                                        |
-| Predator hama | ladybugs (kumbang koksi), dragonfly (capung), mantis (belalang sembah)                    |
-| Hama          | beetle (kumbang), caterpillar (ulat), grasshopper (belalang), moth (ngengat), fly (lalat) |
-
-- Jumlah gambar valid: 3.901. Dua gambar duplikat dibuang, tidak ada gambar rusak.
-- **Balance**: tiap kelas disamakan jadi 330 gambar (mengikuti mantis, kelas paling sedikit) dengan
-  undersampling, sehingga total 3.300 gambar. Sebanyak 601 gambar tidak dipakai.
-- Pembagian data: train 2.309, validasi 495, test 496 (sekitar 70/15/15, stratified).
-- Augmentasi hanya untuk data train: flip, rotasi, crop-zoom, brightness, kontras, warna, dan blur
-  ringan. Data train menjadi **10.000 gambar**. Data validasi dan test tetap gambar asli.
-- Gambar di-resize ke 224×224. CNN dinormalisasi dengan dibagi 255, ResNet50 memakai preprocessing bawaannya.
+Data dibagi 70% train, 15% validasi, dan 15% test (590 gambar). Jumlah per kelas tidak disamakan, berkisar 350 sampai 439 gambar.
 
 ![Distribusi kelas](reports/class_distribution.png)
 
-## Arsitektur model
+| Keterangan           | Isi                   |
+| -------------------- | --------------------- |
+| Jenis data           | Citra (foto serangga) |
+| Jumlah kelas         | 10                    |
+| Total gambar         | 3.930                 |
+| Format               | gambar berwarna (RGB) |
+| Ukuran masukan model | 224 x 224 piksel      |
 
-**CNN Baseline** (dilatih dari nol)
+### Contoh Gambar Dataset
 
-```
-Input 224×224×3 → augmentasi acak (flip, rotasi, zoom, geser, kontras; hanya saat training)
-→ Rescaling (1/255)
-4 blok [Conv → BatchNorm → ReLU → MaxPool → SpatialDropout 0,1]  (32 → 64 → 128 → 256 filter)
-Conv 512 → BatchNorm → ReLU
-GlobalAveragePooling → Dense 256 → Dropout 0,5 → Dense 10 (softmax)
-```
+![Contoh dataset](reports/contoh_dataset.png)
 
-Optimizer AdamW (weight decay 0,01), label smoothing 0,1, learning rate 0,001, dan early stopping.
-CNN dipakai sebagai pembanding: ia belajar semua fitur dari data sendiri.
+## Sepuluh Kelas Serangga
 
-**ResNet50** (transfer learning dari ImageNet)
+| No  | Label       | Nama            | Peran         | Jumlah gambar |
+| --- | ----------- | --------------- | ------------- | ------------- |
+| 1   | bee         | Lebah           | Penyerbuk     | 425           |
+| 2   | beetle      | Kumbang         | Hama          | 366           |
+| 3   | butterfly   | Kupu-kupu       | Penyerbuk     | 425           |
+| 4   | caterpillar | Ulat            | Hama          | 384           |
+| 5   | dragonfly   | Capung          | Predator hama | 439           |
+| 6   | fly         | Lalat           | Hama          | 358           |
+| 7   | grasshopper | Belalang        | Hama          | 374           |
+| 8   | ladybugs    | Kumbang koksi   | Predator hama | 396           |
+| 9   | mantis      | Belalang sembah | Predator hama | 350           |
+| 10  | moth        | Ngengat         | Hama          | 413           |
 
-```
-Input 224×224×3 → preprocessing ResNet50
-ResNet50 (tanpa lapisan klasifikasi bawaan)
-GlobalAveragePooling → Dense 256 → Dropout 0,4 → Dense 10 (softmax)
-```
+Pengelompokan peran ini disederhanakan. Kumbang dan lalat, misalnya, punya banyak spesies dengan peran berbeda.
 
-Fase 1: backbone dibekukan, hanya kepala klasifikasi yang dilatih (learning rate 1e-3).
-Fase 2: 30 layer terakhir dibuka untuk fine-tuning (learning rate 1e-5), lapisan BatchNorm tetap beku.
-Seperti CNN, model ini memakai augmentasi acak di dalam model (hanya aktif saat training) dan label smoothing 0,1
-supaya tidak terlalu menghafal data latih. Transfer learning dipilih karena data tidak terlalu banyak, dan fitur ImageNet bisa dipakai ulang.
+## Preprocessing dan Augmentasi
 
-## Hasil
+**Preprocessing**
 
-### Kurva training
+1. File rusak dan duplikat persis (dicek dengan MD5) disaring. Pada dataset ini tidak ditemukan keduanya.
+2. Gambar diubah ke RGB, dan sisi terpanjangnya diperkecil maksimal 512 piksel.
+3. Data dibagi secara stratified: 70% train, 15% validasi, 15% test (590 gambar).
+4. Saat masuk model, gambar diubah ke 224 x 224 piksel. Penyesuaian khusus ResNet50 sudah ada di dalam model.
 
-| CNN Baseline                    | ResNet50                                  |
-| ------------------------------- | ----------------------------------------- |
-| ![CNN](reports/history_cnn.png) | ![ResNet50](reports/history_resnet50.png) |
+**Augmentasi** hanya untuk data train, sampai 1.000 gambar per kelas (total 10.000). Rasio data asli dan tambahan sekitar 1 : 2,6, masih di bawah batas 1 : 4.
 
-Kedua model **tidak overfitting** (selisih akurasi train dan validasi di bawah 10%) dan tidak underfitting.
+| Teknik            | Nilai                 |
+| ----------------- | --------------------- |
+| Flip horizontal   | peluang 50%           |
+| Rotasi            | -25 sampai 25 derajat |
+| Crop-zoom         | skala 0,65 sampai 1,0 |
+| Kecerahan         | 0,7 sampai 1,3        |
+| Kontras dan warna | 0,8 sampai 1,2        |
+| Gaussian blur     | peluang 20%           |
 
-### Performa per kelas (data test)
+### Pembagian Data per Kelas
 
-| Kelas       | CNN: Precision / Recall / F1 | ResNet50: Precision / Recall / F1 |
-| ----------- | ---------------------------- | --------------------------------- |
-| bee         | 0,74 / 0,69 / 0,72           | 0,92 / 0,90 / 0,91                |
-| beetle      | 0,67 / 0,65 / 0,66           | 0,90 / 0,96 / 0,93                |
-| butterfly   | 0,75 / 0,86 / 0,80           | 0,91 / 0,96 / 0,93                |
-| caterpillar | 0,48 / 0,76 / 0,59           | 0,81 / 0,86 / 0,84                |
-| dragonfly   | 0,82 / 0,80 / 0,81           | 0,94 / 0,94 / 0,94                |
-| fly         | 0,59 / 0,73 / 0,65           | 0,96 / 0,96 / 0,96                |
-| grasshopper | 0,84 / 0,42 / 0,56           | 0,94 / 0,88 / 0,91                |
-| ladybugs    | 0,86 / 0,86 / 0,86           | 0,92 / 0,96 / 0,94                |
-| mantis      | 0,68 / 0,55 / 0,61           | 0,98 / 0,86 / 0,91                |
-| moth        | 0,61 / 0,50 / 0,55           | 0,86 / 0,84 / 0,85                |
+| Kelas       | Gambar awal | Train asli | Augmentasi | Train akhir | Validasi | Test    |
+| ----------- | ----------- | ---------- | ---------- | ----------- | -------- | ------- |
+| bee         | 425         | 297        | 703        | 1000        | 64       | 64      |
+| beetle      | 366         | 256        | 744        | 1000        | 55       | 55      |
+| butterfly   | 425         | 297        | 703        | 1000        | 64       | 64      |
+| caterpillar | 384         | 269        | 731        | 1000        | 58       | 57      |
+| dragonfly   | 439         | 307        | 693        | 1000        | 66       | 66      |
+| fly         | 358         | 251        | 749        | 1000        | 53       | 54      |
+| grasshopper | 374         | 262        | 738        | 1000        | 56       | 56      |
+| ladybugs    | 396         | 277        | 723        | 1000        | 60       | 59      |
+| mantis      | 350         | 245        | 755        | 1000        | 52       | 53      |
+| moth        | 413         | 289        | 711        | 1000        | 62       | 62      |
+| **Total**   | **3930**    | **2750**   | **7250**   | **10000**   | **590**  | **590** |
 
-### Confusion matrix
+## Alur Pengerjaan
 
-| CNN Baseline                      | ResNet50                                    |
-| --------------------------------- | ------------------------------------------- |
-| ![CNN](reports/confusion_cnn.png) | ![ResNet50](reports/confusion_resnet50.png) |
-
-## Analisis kesalahan
-
-|                             | CNN Baseline | ResNet50    |
-| --------------------------- | ------------ | ----------- |
-| Salah prediksi              | 157 dari 496 | 44 dari 496 |
-| Tertukar di peran yang sama | 58           | 14          |
-| Tertukar antar peran        | 99           | 30          |
-
-Pasangan yang paling sering tertukar:
-
-| CNN Baseline              | Jumlah | ResNet50                  | Jumlah |
-| ------------------------- | ------ | ------------------------- | ------ |
-| grasshopper → caterpillar | 12     | mantis → caterpillar      | 3      |
-| grasshopper → mantis      | 11     | grasshopper → caterpillar | 3      |
-| mantis → caterpillar      | 8      | mantis → moth             | 3      |
-| beetle → fly              | 7      | caterpillar → butterfly   | 2      |
-| moth → butterfly          | 7      | beetle → grasshopper      | 2      |
-
-Catatan:
-
-- Belalang (grasshopper) paling sulit bagi CNN (recall 42%): bentuknya langsing dan warnanya sering menyatu dengan latar daun, sehingga mirip belalang sembah dan ulat.
-- Ngengat dan kupu-kupu, serta ulat dan kupu-kupu, saling tertukar karena ulat adalah fase larva dari keduanya.
-- ResNet50 jauh lebih sedikit salah, tetapi pola kesalahannya mirip: kelas dengan bentuk atau warna serupa.
-- Label peran (hama, penyerbuk, predator) adalah penyederhanaan. Sebagian kumbang dan lalat bisa bermanfaat.
-- Kelas yang dipakai sebenarnya kelompok serangga (misalnya "lalat"), bukan satu spesies.
-
-| Contoh gambar salah (ResNet50)               | Grad-CAM pada kesalahan (ResNet50)               |
-| -------------------------------------------- | ------------------------------------------------ |
-| ![Salah](reports/misclassified_resnet50.png) | ![Grad-CAM](reports/gradcam_errors_resnet50.png) |
-
-## Fitur aplikasi
-
-- **Klasifikasi**: unggah gambar atau ambil gambar acak dari data test, bandingkan CNN dan ResNet50, lihat grafik 5 keyakinan teratas dan Grad-CAM.
-- **Performa model**: tabel metrik, kurva training, dan confusion matrix.
-- **Analisis kesalahan**: pasangan kelas yang tertukar, kesalahan per peran ekologis, dan Grad-CAM pada gambar yang salah.
-- **Adu tebak**: pengguna menebak jenis serangga dari foto test (tiga tingkat kesulitan), lalu dibandingkan dengan jawaban CNN dan ResNet50.
-- **Mode terang dan gelap**: tombol di kanan atas tiap halaman.
-- **Dataset**: jumlah gambar per kelas dan peran tiap kelas.
-
-Keterbatasan: model hanya mengenal 10 kelas. Gambar serangga lain (misalnya semut) tetap akan
-dipaksa masuk ke salah satu dari 10 kelas.
-
-## Instalasi
-
-Butuh Python 3.10 sampai 3.12 dan [PDM](https://pdm-project.org).
-
-```bash
-git clone https://github.com/hallindaputrii/AgriInsect-Vision
-cd AgriInsect-Vision
-pip install pdm
-pdm install
-```
-
-File model memakai Git LFS. Jalankan `git lfs install` sebelum clone, supaya `model/**/*.keras` ikut terunduh.
-
-## Cara menjalankan
-
-Aplikasi:
-
-```bash
-pdm run app
-```
-
-Membuat ulang model dari awal (butuh dataset di `data/raw/Animal/`, dan sebaiknya GPU):
-
-| Langkah                                             | Perintah           |
-| --------------------------------------------------- | ------------------ |
-| Bersihkan data, balance, split                      | `pdm run prepare`  |
-| Augmentasi data train                               | `pdm run augment`  |
-| Latih model (`--model cnn` atau `--model resnet50`) | `pdm run train`    |
-| Evaluasi, error analysis, Grad-CAM                  | `pdm run evaluate` |
-| Cek jumlah gambar per kelas                         | `pdm run check`    |
-| Semua langkah sekaligus (prepare sampai evaluate)   | `pdm run all`      |
-
-Langkah training yang sama juga ada per cell di `notebooks/`.
-
-## Struktur proyek
-
-```
-├── model/
-│   ├── cnn/cnn.keras
-│   └── resnet50/resnet50.keras
-├── src/
-│   ├── app.py              # aplikasi Streamlit
-│   ├── views/              # beranda, klasifikasi, performa, analisis kesalahan, adu tebak, dataset
-│   ├── pipeline/           # prepare_data, augment, train, evaluate
-│   └── utils/              # config, model_utils, gradcam, ui
-├── notebooks/              # training_cnn.ipynb, training_resnet50.ipynb
-├── assets/styles.css
-├── reports/                # grafik dan tabel hasil evaluasi
-├── data/                   # dataset (tidak di-upload)
-├── streamlit_app.py        # titik masuk untuk Streamlit Cloud
-├── pyproject.toml          # konfigurasi PDM
-├── pdm.lock
-├── requirements.txt
-└── README.md
-```
+1. Mengambil 10 kelas serangga dari dataset.
+2. Membersihkan data dan membaginya menjadi train, validasi, dan test.
+3. Augmentasi data train.
+4. Melatih CNN Baseline dan ResNet50 di Google Colab.
+5. Evaluasi pada data test dan analisis kesalahan.
+6. Membuat aplikasi Streamlit dan mengunggahnya ke Streamlit Community Cloud.
 
 ## Teknologi
 
-Python, TensorFlow/Keras, scikit-learn, OpenCV, Pandas, Matplotlib, Streamlit, PDM.
+| Bagian              | Yang dipakai             |
+| ------------------- | ------------------------ |
+| Bahasa              | Python 3.12              |
+| Model               | TensorFlow dan Keras     |
+| Olah data           | NumPy, pandas, Pillow    |
+| Evaluasi dan grafik | scikit-learn, Matplotlib |
+| Grad-CAM            | TensorFlow dan OpenCV    |
+| Aplikasi web        | Streamlit                |
 
-## Referensi
+## Model
 
-- He, K., et al. (2016). _Deep Residual Learning for Image Recognition_. CVPR.
-- Selvaraju, R. R., et al. (2017). _Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization_. ICCV.
-- Abadi, M., et al. (2016). _TensorFlow: Large-Scale Machine Learning on Heterogeneous Systems_.
-- Dataset: 100 kinds of animals' dataset for recognition, ScienceDB.
+Kedua model dilatih di Google Colab (GPU T4). CNN yang dipakai dilatih di `notebooks/latih_cnn_colab.ipynb`, dan ResNet50 di `notebooks/latih_resnet_colab.ipynb`. `notebooks/UAP_Semester7.ipynb` berisi percobaan awal.
+
+### CNN Baseline
+
+Empat blok konvolusi (Conv, BatchNorm, ReLU), Global Average Pooling, Dense 256, dropout 0,5, dan softmax 10 kelas. Total 1,24 juta parameter.
+
+Dropout spasial 0,1 dipasang di tiap blok. Saat training gambar diberi flip, pergeseran, rotasi, zoom, dan perubahan kontras acak, dengan label smoothing 0,05 dan optimizer AdamW (weight decay 0,01).
+
+Learning rate awal 0,001, maksimal 60 epoch, EarlyStopping patience 12, dan ReduceLROnPlateau patience 5. Training berjalan penuh 60 epoch, dan yang dipakai adalah bobot dengan `val_loss` terbaik, yaitu dari epoch 50.
+
+### ResNet50
+
+Backbone ResNet50 pretrained ImageNet, Global Average Pooling, Dense 256 (L2 0,0001), dropout 0,6, dan softmax 10 kelas. Total 24,1 juta parameter.
+
+Training dua fase: pertama hanya lapisan klasifikasi (learning rate 0,001, maksimal 12 epoch), lalu fine-tuning 20 layer terakhir (learning rate 0,00001, maksimal 15 epoch) dengan BatchNorm tetap dibekukan. Dipakai augmentasi acak saat training, label smoothing 0,1, AdamW (weight decay 0,02), EarlyStopping patience 5, dan ReduceLROnPlateau patience 2. Bobot terbaik berasal dari epoch 27.
+
+## Hasil dan Analisis
+
+| Model        | Akurasi test | Macro F1  | Akurasi train | Akurasi validasi | Selisih |
+| ------------ | ------------ | --------- | ------------- | ---------------- | ------- |
+| CNN Baseline | 83,05%       | 0,831     | 95,38%        | 83,90%           | 11,48%  |
+| ResNet50     | **98,47%**   | **0,985** | 99,97%        | 96,61%           | 3,36%   |
+
+### Kurva Training
+
+![Kurva CNN](reports/history_cnn.png)
+![Kurva ResNet50](reports/history_resnet50.png)
+
+Akurasi train kedua model di tabel dihitung pada data train tanpa augmentasi tambahan. Angka selama training lebih rendah karena gambar diacak dan dropout aktif.
+
+CNN masih mengalami **overfitting**, dengan selisih train dan validasi 11,48 poin. Model CNN sebelumnya selisihnya 15,18 poin, jadi overfitting berkurang dengan akurasi test turun dari 84,41% ke 83,05%.
+
+Pada ResNet50, validation loss turun terus mengikuti train loss sampai epoch terakhir, dan selisih akurasinya 3,36 poin. Train loss berada di sekitar 0,6 karena label smoothing, bukan karena model belum belajar.
+
+### F1-score per Kelas
+
+| Kelas       | CNN   | ResNet50 |
+| ----------- | ----- | -------- |
+| bee         | 0,870 | 1,000    |
+| beetle      | 0,824 | 0,981    |
+| butterfly   | 0,909 | 0,984    |
+| caterpillar | 0,786 | 1,000    |
+| dragonfly   | 0,879 | 0,985    |
+| fly         | 0,808 | 0,972    |
+| grasshopper | 0,698 | 0,982    |
+| ladybugs    | 0,920 | 0,967    |
+| mantis      | 0,824 | 0,981    |
+| moth        | 0,787 | 0,992    |
+
+### Confusion Matrix
+
+![Confusion matrix CNN](reports/confusion_cnn.png)
+![Confusion matrix ResNet50](reports/confusion_resnet50.png)
+
+### Analisis Kesalahan
+
+CNN salah pada 100 dari 590 gambar. Kesalahan terbanyak adalah mantis jadi grasshopper (8 gambar), bee jadi grasshopper (7), fly jadi beetle (7), dan moth jadi grasshopper (6). Kelas grasshopper paling lemah (F1 0,698). Sebanyak 64 kesalahan terjadi antar kelompok peran, sehingga bisa membuat pengguna salah menilai apakah serangga itu merugikan.
+
+ResNet50 hanya salah pada 9 dari 590 gambar, 6 di antaranya antar kelompok peran. Yang paling sering adalah butterfly jadi ladybugs (2 gambar).
+
+Untuk pemakaian di aplikasi, ResNet50 adalah pilihan yang lebih baik. CNN jauh lebih kecil, tetapi akurasinya tertinggal sekitar 15 poin.
+
+**Keterbatasan:** model selalu memilih salah satu dari 10 kelas, termasuk untuk foto yang bukan serangga. Hasilnya juga tidak sampai tingkat spesies.
+
+### Ringkasan Perbandingan
+
+| Aspek                   | CNN Baseline       | ResNet50                   |
+| ----------------------- | ------------------ | -------------------------- |
+| Cara latih              | dari nol           | transfer learning ImageNet |
+| Jumlah parameter        | 1.243.498          | 24.114.826                 |
+| Epoch                   | 60 (terbaik ke-50) | 27 (terbaik ke-27)         |
+| Precision (macro)       | 0,841              | 0,985                      |
+| Recall (macro)          | 0,829              | 0,984                      |
+| F1-score (macro)        | 0,831              | 0,985                      |
+| Salah prediksi dari 590 | 100                | 9                          |
+
+### Kesimpulan
+
+ResNet50 dipilih sebagai model terbaik. Akurasinya 98,47%, lebih tinggi sekitar 15 poin dibanding CNN, dan selisih train-validasinya lebih kecil. CNN jauh lebih ringan, tetapi masih overfitting.
+
+### Saran Pengembangan
+
+- Memeriksa ulang dataset, karena ada gambar yang objeknya sangat kecil atau berupa ilustrasi.
+- Menambah data asli yang lebih beragam.
+- Menambahkan penolakan untuk foto yang bukan serangga.
+
+## Grad-CAM
+
+Grad-CAM menunjukkan area gambar yang paling memengaruhi prediksi. Gradien skor kelas dihitung terhadap feature map terakhir dari backbone, lalu hasilnya ditumpuk sebagai peta warna di atas gambar asli. Merah berarti pengaruhnya besar, biru berarti kecil.
+
+**Prediksi benar**
+
+![Grad-CAM benar CNN](reports/gradcam_per_class_cnn.png)
+![Grad-CAM benar ResNet50](reports/gradcam_per_class_resnet50.png)
+
+**Prediksi salah**
+
+![Grad-CAM salah CNN](reports/gradcam_errors_cnn.png)
+![Grad-CAM salah ResNet50](reports/gradcam_errors_resnet50.png)
+
+Grad-CAM membantu memeriksa apakah model melihat tubuh serangga atau justru latarnya. Peta ini hanya petunjuk, bukan bukti bahwa prediksinya benar.
+
+## Fitur Aplikasi
+
+- **Klasifikasi**: unggah atau pilih gambar, bandingkan CNN dan ResNet50, lihat peluang tiap kelas dan Grad-CAM.
+- **Performa model**: tabel metrik, metrik per kelas, kurva training, dan confusion matrix.
+- **Analisis kesalahan**: pasangan kelas yang tertukar, kesalahan per kelompok peran, dan Grad-CAM.
+- **Ensiklopedia**: ciri dan peran 10 kelompok serangga.
+- **Dataset**: jumlah gambar per kelas dan hasil augmentasi.
+- **Layar tunggu interaktif** selama prediksi berjalan.
+- **Tema terang dan gelap** lewat menu Settings.
+
+## Cara Menggunakan Aplikasi
+
+1. Buka link live demo, lalu pilih menu **Klasifikasi**.
+2. Unggah foto, ambil foto, atau pilih gambar dari data test.
+3. Pilih model: CNN Baseline, ResNet50, atau bandingkan keduanya.
+4. Lihat hasil prediksi, keyakinan model, dan Grad-CAM.
+
+Di HP, untuk memakai kamera belakang pilih unggah gambar lalu pilih Kamera.
+
+## Instalasi dan Menjalankan
+
+Butuh Python 3.10 sampai 3.12 dan PDM.
+
+```bash
+git lfs install
+git clone https://github.com/hallindaputrii/AgriInsect-Vision.git
+cd AgriInsect-Vision
+pip install pdm
+pdm install
+pdm run app
+```
+
+Aplikasi terbuka di `http://localhost:8501`.
+
+Untuk mengulang proses dari awal, letakkan dataset di `data/raw/Animal/`, lalu jalankan `pdm run prepare`, `pdm run augment`, `pdm run train`, dan `pdm run evaluate`. Perintah `train` akan menimpa model yang ada.
+
+## Live Demo
+
+Aplikasi bisa dicoba langsung tanpa instalasi: **[AgriInsect Vision](https://agriinsect-vision-fbgxuqor78acnjcqkfh8pk.streamlit.app/)**
+
+- Repository: https://github.com/hallindaputrii/AgriInsect-Vision
+- Dataset: ISI_LINK_DATASET
+
+## Struktur Folder
+
+```
+uap_serangga/
+├── .streamlit/
+│   └── config.toml            # tema terang/gelap dan pengaturan server
+├── assets/
+│   ├── sounds/                # rekaman suara serangga
+│   └── styles.css
+├── data/
+│   ├── raw/Animal/            # dataset asli, satu folder per kelas
+│   ├── split/                 # train, val, test
+│   └── train_aug/             # data train setelah augmentasi
+├── model/
+│   ├── cnn/cnn.keras
+│   └── resnet50/resnet50.keras
+├── notebooks/
+│   ├── latih_cnn_colab.ipynb  # training CNN yang dipakai
+│   ├── latih_resnet_colab.ipynb  # training ResNet50 yang dipakai
+│   └── UAP_Semester7.ipynb    # percobaan awal
+├── reports/                   # metrik, kurva, confusion matrix, Grad-CAM
+├── src/
+│   ├── app.py                 # pengaturan halaman dan navigasi
+│   ├── pipeline/
+│   │   ├── check_data.py
+│   │   ├── prepare_data.py    # pembersihan dan split data
+│   │   ├── augment.py
+│   │   ├── train.py
+│   │   ├── evaluate.py
+│   │   ├── redraw_gradcam.py  # menggambar ulang Grad-CAM
+│   │   ├── ringkas_data.py    # ringkasan jumlah data
+│   │   └── isi_gap.py         # menghitung akurasi train dan validasi
+│   ├── utils/
+│   │   ├── config.py
+│   │   ├── gradcam.py
+│   │   ├── model_utils.py     # arsitektur model
+│   │   └── ui.py              # komponen tampilan dan prediksi
+│   └── views/
+│       ├── home.py
+│       ├── classify.py
+│       ├── performance.py
+│       ├── errors.py
+│       ├── encyclopedia.py
+│       └── dataset.py
+├── .gitattributes
+├── .gitignore
+├── pdm.lock
+├── pyproject.toml
+├── requirements.txt
+├── README.md
+└── streamlit_app.py           # titik masuk aplikasi
+```
