@@ -1,19 +1,12 @@
-# Tema terang dan gelap. Pengunjung bisa memilih lewat menu titik tiga (kanan atas) > Settings > Theme.
-[theme.light]
+[theme]
+base = "light"
 primaryColor = "#2E5A3B"
 backgroundColor = "#F4EEDF"
 secondaryBackgroundColor = "#EAE2CE"
 textColor = "#26241F"
 
-[theme.dark]
-primaryColor = "#7FB58F"
-backgroundColor = "#131E18"
-secondaryBackgroundColor = "#1C2B22"
-textColor = "#EDE7D6"
-
 [server]
 maxUploadSize = 10
-# Tanpa pemantau file: Streamlit tidak lagi memindai ribuan modul TensorFlow, jadi lebih ringan dan cepat berhenti.
 fileWatcherType = "none"
 runOnSave = false
 
