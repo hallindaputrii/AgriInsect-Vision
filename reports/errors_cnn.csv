@@ -1,93 +1,101 @@
 file,true,pred,confidence,true_role,pred_role,same_role
-D:\uap_serangga\data\split\test\fly\fly_test_00110.jpg,fly,dragonfly,0.9999,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00002.jpg,grasshopper,beetle,0.9995,Hama,Hama,True
-D:\uap_serangga\data\split\test\moth\moth_test_00251.jpg,moth,bee,0.9957,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00423.jpg,butterfly,dragonfly,0.9952,Penyerbuk,Predator hama,False
-D:\uap_serangga\data\split\test\fly\fly_test_00189.jpg,fly,beetle,0.9886,Hama,Hama,True
-D:\uap_serangga\data\split\test\fly\fly_test_00528.jpg,fly,beetle,0.9876,Hama,Hama,True
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00351.jpg,butterfly,caterpillar,0.9758,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\fly\fly_test_00544.jpg,fly,dragonfly,0.9742,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00080.jpg,bee,grasshopper,0.9656,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00179.jpg,bee,moth,0.962,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00055.jpg,mantis,grasshopper,0.9598,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00167.jpg,ladybugs,caterpillar,0.9552,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00234.jpg,moth,grasshopper,0.9545,Hama,Hama,True
-D:\uap_serangga\data\split\test\fly\fly_test_00143.jpg,fly,beetle,0.9366,Hama,Hama,True
-D:\uap_serangga\data\split\test\bee\bee_test_00546.jpg,bee,grasshopper,0.9339,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00320.jpg,bee,ladybugs,0.9221,Penyerbuk,Predator hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00079.jpg,mantis,beetle,0.9158,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00155.jpg,moth,grasshopper,0.9158,Hama,Hama,True
-D:\uap_serangga\data\split\test\moth\moth_test_00531.jpg,moth,bee,0.9155,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\beetle\beetle_test_00292.jpg,beetle,moth,0.9006,Hama,Hama,True
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00343.jpg,butterfly,dragonfly,0.8968,Penyerbuk,Predator hama,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00111.jpg,butterfly,caterpillar,0.8929,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00352.jpg,dragonfly,beetle,0.8722,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00186.jpg,mantis,grasshopper,0.8574,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00529.jpg,grasshopper,mantis,0.8401,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00078.jpg,bee,moth,0.8382,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00065.jpg,moth,dragonfly,0.8358,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00283.jpg,mantis,dragonfly,0.8331,Predator hama,Predator hama,True
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00391.jpg,grasshopper,beetle,0.8268,Hama,Hama,True
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00360.jpg,butterfly,ladybugs,0.825,Penyerbuk,Predator hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00454.jpg,bee,butterfly,0.8139,Penyerbuk,Penyerbuk,True
-D:\uap_serangga\data\split\test\beetle\beetle_test_00054.jpg,beetle,butterfly,0.804,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\beetle\beetle_test_00014.jpg,beetle,fly,0.7985,Hama,Hama,True
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00461.jpg,grasshopper,moth,0.7982,Hama,Hama,True
-D:\uap_serangga\data\split\test\mantis\mantis_test_00444.jpg,mantis,grasshopper,0.7971,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00284.jpg,dragonfly,butterfly,0.7914,Predator hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00429.jpg,mantis,caterpillar,0.7909,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00422.jpg,grasshopper,dragonfly,0.7908,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00139.jpg,caterpillar,moth,0.7855,Hama,Hama,True
-D:\uap_serangga\data\split\test\beetle\beetle_test_00072.jpg,beetle,moth,0.7766,Hama,Hama,True
-D:\uap_serangga\data\split\test\moth\moth_test_00439.jpg,moth,grasshopper,0.7719,Hama,Hama,True
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00319.jpg,butterfly,caterpillar,0.7658,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00500.jpg,ladybugs,moth,0.755,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00412.jpg,dragonfly,caterpillar,0.7479,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00480.jpg,butterfly,moth,0.7473,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00258.jpg,butterfly,dragonfly,0.743,Penyerbuk,Predator hama,False
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00237.jpg,grasshopper,caterpillar,0.7423,Hama,Hama,True
-D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00425.jpg,ladybugs,butterfly,0.7263,Predator hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\fly\fly_test_00137.jpg,fly,dragonfly,0.7191,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00427.jpg,moth,caterpillar,0.6954,Hama,Hama,True
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00483.jpg,grasshopper,moth,0.6826,Hama,Hama,True
-D:\uap_serangga\data\split\test\fly\fly_test_00512.jpg,fly,dragonfly,0.6815,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00318.jpg,grasshopper,mantis,0.6769,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00257.jpg,caterpillar,butterfly,0.6699,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00418.jpg,butterfly,moth,0.6568,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00060.jpg,bee,moth,0.6484,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00138.jpg,mantis,grasshopper,0.64,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00437.jpg,mantis,moth,0.6383,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00000.jpg,caterpillar,dragonfly,0.6368,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\bee\bee_test_00523.jpg,bee,grasshopper,0.6347,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\beetle\beetle_test_00557.jpg,beetle,butterfly,0.6334,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00289.jpg,dragonfly,grasshopper,0.6217,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00585.jpg,moth,grasshopper,0.6157,Hama,Hama,True
-D:\uap_serangga\data\split\test\bee\bee_test_00509.jpg,bee,fly,0.6152,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00229.jpg,mantis,grasshopper,0.6082,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00576.jpg,butterfly,beetle,0.6069,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\fly\fly_test_00204.jpg,fly,grasshopper,0.6068,Hama,Hama,True
-D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00057.jpg,ladybugs,mantis,0.5991,Predator hama,Predator hama,True
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00541.jpg,grasshopper,mantis,0.5755,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00326.jpg,caterpillar,butterfly,0.5585,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00148.jpg,caterpillar,bee,0.5571,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00285.jpg,ladybugs,caterpillar,0.553,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00033.jpg,moth,butterfly,0.549,Hama,Penyerbuk,False
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00295.jpg,grasshopper,caterpillar,0.5458,Hama,Hama,True
-D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00223.jpg,dragonfly,grasshopper,0.5408,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\fly\fly_test_00513.jpg,fly,dragonfly,0.5301,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00185.jpg,mantis,grasshopper,0.5278,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\fly\fly_test_00325.jpg,fly,beetle,0.5246,Hama,Hama,True
-D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00114.jpg,grasshopper,caterpillar,0.5168,Hama,Hama,True
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00340.jpg,butterfly,caterpillar,0.5049,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\butterfly\butterfly_test_00517.jpg,butterfly,caterpillar,0.5019,Penyerbuk,Hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00589.jpg,mantis,grasshopper,0.4926,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\moth\moth_test_00375.jpg,moth,mantis,0.4833,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\beetle\beetle_test_00273.jpg,beetle,caterpillar,0.4612,Hama,Hama,True
-D:\uap_serangga\data\split\test\mantis\mantis_test_00363.jpg,mantis,grasshopper,0.4522,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\fly\fly_test_00586.jpg,fly,mantis,0.4511,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\beetle\beetle_test_00043.jpg,beetle,fly,0.434,Hama,Hama,True
-D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00151.jpg,ladybugs,moth,0.43,Predator hama,Hama,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00304.jpg,caterpillar,dragonfly,0.4054,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00046.jpg,caterpillar,moth,0.3717,Hama,Hama,True
-D:\uap_serangga\data\split\test\fly\fly_test_00498.jpg,fly,dragonfly,0.3599,Hama,Predator hama,False
-D:\uap_serangga\data\split\test\mantis\mantis_test_00381.jpg,mantis,butterfly,0.2959,Predator hama,Penyerbuk,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00461.jpg,grasshopper,mantis,0.9865,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00167.jpg,ladybugs,caterpillar,0.9562,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00343.jpg,butterfly,dragonfly,0.9447,Penyerbuk,Predator hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00544.jpg,fly,dragonfly,0.9328,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00247.jpg,moth,beetle,0.9112,Hama,Hama,True
+D:\uap_serangga\data\split\test\fly\fly_test_00110.jpg,fly,dragonfly,0.9076,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00055.jpg,mantis,grasshopper,0.9062,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00352.jpg,dragonfly,beetle,0.8843,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00304.jpg,caterpillar,dragonfly,0.8809,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00188.jpg,moth,mantis,0.88,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00002.jpg,grasshopper,beetle,0.8787,Hama,Hama,True
+D:\uap_serangga\data\split\test\mantis\mantis_test_00363.jpg,mantis,grasshopper,0.8503,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00528.jpg,fly,beetle,0.8371,Hama,Hama,True
+D:\uap_serangga\data\split\test\mantis\mantis_test_00381.jpg,mantis,moth,0.8272,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00251.jpg,moth,grasshopper,0.8268,Hama,Hama,True
+D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00289.jpg,dragonfly,grasshopper,0.8181,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00360.jpg,butterfly,ladybugs,0.8173,Penyerbuk,Predator hama,False
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00418.jpg,butterfly,moth,0.8101,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00234.jpg,moth,grasshopper,0.8066,Hama,Hama,True
+D:\uap_serangga\data\split\test\fly\fly_test_00189.jpg,fly,dragonfly,0.7926,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00306.jpg,moth,grasshopper,0.792,Hama,Hama,True
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00423.jpg,butterfly,dragonfly,0.7866,Penyerbuk,Predator hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00079.jpg,mantis,beetle,0.783,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00186.jpg,mantis,grasshopper,0.7678,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00148.jpg,caterpillar,grasshopper,0.7282,Hama,Hama,True
+D:\uap_serangga\data\split\test\moth\moth_test_00065.jpg,moth,grasshopper,0.7263,Hama,Hama,True
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00351.jpg,butterfly,caterpillar,0.7171,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00454.jpg,bee,butterfly,0.7169,Penyerbuk,Penyerbuk,True
+D:\uap_serangga\data\split\test\bee\bee_test_00320.jpg,bee,beetle,0.7117,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00155.jpg,moth,grasshopper,0.7084,Hama,Hama,True
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00046.jpg,caterpillar,beetle,0.7079,Hama,Hama,True
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00357.jpg,grasshopper,mantis,0.7,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00111.jpg,butterfly,caterpillar,0.688,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00506.jpg,caterpillar,dragonfly,0.6875,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00586.jpg,fly,caterpillar,0.6833,Hama,Hama,True
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00576.jpg,butterfly,beetle,0.6771,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00204.jpg,fly,grasshopper,0.6765,Hama,Hama,True
+D:\uap_serangga\data\split\test\fly\fly_test_00103.jpg,fly,beetle,0.6747,Hama,Hama,True
+D:\uap_serangga\data\split\test\fly\fly_test_00436.jpg,fly,beetle,0.6747,Hama,Hama,True
+D:\uap_serangga\data\split\test\moth\moth_test_00396.jpg,moth,beetle,0.6611,Hama,Hama,True
+D:\uap_serangga\data\split\test\fly\fly_test_00498.jpg,fly,caterpillar,0.6611,Hama,Hama,True
+D:\uap_serangga\data\split\test\moth\moth_test_00430.jpg,moth,grasshopper,0.6514,Hama,Hama,True
+D:\uap_serangga\data\split\test\bee\bee_test_00546.jpg,bee,grasshopper,0.6441,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00373.jpg,ladybugs,caterpillar,0.6395,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00109.jpg,butterfly,caterpillar,0.6223,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00429.jpg,mantis,caterpillar,0.6161,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00531.jpg,moth,mantis,0.6086,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\beetle\beetle_test_00043.jpg,beetle,fly,0.6078,Hama,Hama,True
+D:\uap_serangga\data\split\test\bee\bee_test_00262.jpg,bee,grasshopper,0.6069,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00151.jpg,ladybugs,caterpillar,0.6045,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00197.jpg,bee,grasshopper,0.583,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\beetle\beetle_test_00215.jpg,beetle,fly,0.5545,Hama,Hama,True
+D:\uap_serangga\data\split\test\mantis\mantis_test_00490.jpg,mantis,grasshopper,0.5367,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00168.jpg,caterpillar,moth,0.5314,Hama,Hama,True
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00139.jpg,caterpillar,moth,0.5249,Hama,Hama,True
+D:\uap_serangga\data\split\test\beetle\beetle_test_00014.jpg,beetle,fly,0.5247,Hama,Hama,True
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00529.jpg,grasshopper,dragonfly,0.5236,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00425.jpg,ladybugs,caterpillar,0.5195,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00098.jpg,fly,beetle,0.5158,Hama,Hama,True
+D:\uap_serangga\data\split\test\fly\fly_test_00068.jpg,fly,beetle,0.5144,Hama,Hama,True
+D:\uap_serangga\data\split\test\beetle\beetle_test_00273.jpg,beetle,caterpillar,0.5092,Hama,Hama,True
+D:\uap_serangga\data\split\test\bee\bee_test_00080.jpg,bee,moth,0.5064,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00444.jpg,mantis,grasshopper,0.4969,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00372.jpg,mantis,grasshopper,0.4904,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00527.jpg,bee,moth,0.488,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00325.jpg,fly,dragonfly,0.4869,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00301.jpg,grasshopper,dragonfly,0.4817,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00558.jpg,caterpillar,moth,0.4703,Hama,Hama,True
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00285.jpg,ladybugs,caterpillar,0.4687,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00143.jpg,fly,beetle,0.4666,Hama,Hama,True
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00350.jpg,caterpillar,moth,0.4661,Hama,Hama,True
+D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00286.jpg,dragonfly,grasshopper,0.4661,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\butterfly\butterfly_test_00480.jpg,butterfly,moth,0.4605,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00053.jpg,ladybugs,fly,0.4595,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00226.jpg,mantis,grasshopper,0.4581,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00420.jpg,bee,grasshopper,0.4415,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\mantis\mantis_test_00589.jpg,mantis,grasshopper,0.4408,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00041.jpg,caterpillar,mantis,0.431,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00422.jpg,grasshopper,caterpillar,0.3956,Hama,Hama,True
+D:\uap_serangga\data\split\test\bee\bee_test_00523.jpg,bee,grasshopper,0.3901,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00060.jpg,bee,grasshopper,0.3864,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00170.jpg,bee,grasshopper,0.3851,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\fly\fly_test_00449.jpg,fly,beetle,0.385,Hama,Hama,True
+D:\uap_serangga\data\split\test\bee\bee_test_00179.jpg,bee,moth,0.378,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00526.jpg,grasshopper,moth,0.3767,Hama,Hama,True
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00194.jpg,grasshopper,mantis,0.3757,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00509.jpg,bee,fly,0.3739,Penyerbuk,Hama,False
+D:\uap_serangga\data\split\test\moth\moth_test_00495.jpg,moth,butterfly,0.349,Hama,Penyerbuk,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00483.jpg,grasshopper,moth,0.3486,Hama,Hama,True
+D:\uap_serangga\data\split\test\beetle\beetle_test_00292.jpg,beetle,bee,0.3442,Hama,Penyerbuk,False
+D:\uap_serangga\data\split\test\dragonfly\dragonfly_test_00130.jpg,dragonfly,moth,0.3413,Predator hama,Hama,False
+D:\uap_serangga\data\split\test\bee\bee_test_00271.jpg,bee,ladybugs,0.3348,Penyerbuk,Predator hama,False
+D:\uap_serangga\data\split\test\beetle\beetle_test_00177.jpg,beetle,dragonfly,0.311,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00338.jpg,grasshopper,dragonfly,0.3078,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00391.jpg,grasshopper,moth,0.303,Hama,Hama,True
+D:\uap_serangga\data\split\test\moth\moth_test_00442.jpg,moth,caterpillar,0.3003,Hama,Hama,True
+D:\uap_serangga\data\split\test\grasshopper\grasshopper_test_00114.jpg,grasshopper,mantis,0.2974,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00257.jpg,caterpillar,moth,0.2939,Hama,Hama,True
+D:\uap_serangga\data\split\test\caterpillar\caterpillar_test_00460.jpg,caterpillar,dragonfly,0.2765,Hama,Predator hama,False
+D:\uap_serangga\data\split\test\ladybugs\ladybugs_test_00057.jpg,ladybugs,grasshopper,0.2,Predator hama,Hama,False

@@ -1,7 +1,6 @@
 {
-  "best_epoch": 29,
-  "train_acc": 0.9674,
-  "val_acc": 0.8407,
-  "gap": 0.1267,
+  "train_acc": 0.9538,
+  "val_acc": 0.839,
+  "gap": 0.1148,
   "verdict": "Indikasi OVERFITTING: akurasi train jauh di atas validasi."
 }
