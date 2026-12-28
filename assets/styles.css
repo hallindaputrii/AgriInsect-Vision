@@ -630,3 +630,215 @@ footer,
 .label-spes .nama {
   font-size: clamp(1.7rem, 3.5vw, 2.5rem);
 }
+
+/* ===== banner judul hidup: hijau tua, kupu-kupu melayang ===== */
+.page-title {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  color: #f6f0dd;
+  border: 0;
+  border-radius: 22px;
+  padding: 2rem 7.5rem 2rem 2rem;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+  background: linear-gradient(120deg, #10251a, #2c6342, #1b3f2a, #10251a);
+  background-size: 300% 300%;
+  animation: alir 14s ease-in-out infinite;
+}
+.page-title::after {
+  content: "";
+  position: absolute;
+  right: 1.6rem;
+  top: 50%;
+  width: 5rem;
+  height: 5rem;
+  margin-top: -2.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23E3B866'%3E%3Cpath d='M31 30C24 8 4 6 5 20c1 10 12 14 26 12zM33 30C40 8 60 6 59 20c-1 10-12 14-26 12zM31 34c-14-2-24 8-18 17 6 8 16-2 18-17zM33 34c14-2 24 8 18 17-6 8-16-2-18-17z'/%3E%3Crect x='30.5' y='20' width='3' height='32' rx='1.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  animation: melayang 4s ease-in-out infinite;
+}
+@keyframes alir {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes melayang {
+  50% {
+    transform: translateY(-10px) rotate(8deg) scaleX(0.82);
+  }
+}
+.kicker {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--clay) 14%, transparent);
+}
+
+/* tombol, pilihan, dan unggah */
+.stButton > button {
+  background: linear-gradient(120deg, #2e6b45, #4c9a6a);
+  color: #fff;
+  border: 0;
+  border-radius: 99px;
+  padding-inline: 1.4rem;
+}
+.stRadio [role="radiogroup"] label {
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+  background: var(--card);
+  transition: transform 0.2s;
+}
+.stRadio [role="radiogroup"] label:hover {
+  transform: translateY(-2px);
+}
+.stRadio [role="radiogroup"] label:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+[data-testid="stSidebar"] .stRadio label {
+  background: transparent;
+  border: 0;
+}
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+@media (max-width: 700px) {
+  .page-title {
+    padding: 1.4rem 4.6rem 1.4rem 1.2rem;
+  }
+  .page-title::after {
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-top: -1.6rem;
+    right: 0.8rem;
+  }
+}
+
+/* ===== ceria: warna-warni, jalan di tema terang dan gelap ===== */
+:root {
+  --accent: #12a675;
+  --ochre: #f29f05;
+  --clay: #f0567a;
+  --ungu: #7c5ce6;
+  --biru: #1fa5d8;
+}
+[data-testid="stMain"] {
+  background:
+    radial-gradient(
+      30rem 22rem at 8% 6%,
+      rgba(255, 184, 0, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      32rem 24rem at 95% 18%,
+      rgba(240, 86, 122, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 26rem at 40% 98%,
+      rgba(31, 165, 216, 0.18),
+      transparent 70%
+    );
+}
+[data-testid="stSidebar"] {
+  background: linear-gradient(175deg, #0e8f68, #1c6fa8 60%, #5b45b8);
+}
+.stApp .page-title {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(110deg, #7c5ce6, #d9427a, #e8743b, #7c5ce6);
+  background-size: 300% 300%;
+}
+.stApp h2,
+.stApp h3 {
+  background: linear-gradient(var(--clay), var(--ochre)) left center / 7px 1.3em
+    no-repeat;
+}
+
+.card,
+.stat,
+.daftar div {
+  border: 0;
+  border-radius: 20px;
+  border-top: 6px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  animation: lompat 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+[data-testid="stColumn"]:nth-child(2) :is(.card, .stat),
+.daftar div:nth-child(2) {
+  border-top-color: var(--ochre);
+  background: color-mix(in srgb, var(--ochre) 15%, transparent);
+}
+[data-testid="stColumn"]:nth-child(3) :is(.card, .stat),
+.daftar div:nth-child(3) {
+  border-top-color: var(--clay);
+  background: color-mix(in srgb, var(--clay) 13%, transparent);
+}
+.daftar div:nth-child(4) {
+  border-top-color: var(--ungu);
+  background: color-mix(in srgb, var(--ungu) 15%, transparent);
+}
+.daftar div:nth-child(5) {
+  border-top-color: var(--biru);
+  background: color-mix(in srgb, var(--biru) 15%, transparent);
+}
+.card:hover,
+.stat:hover,
+.daftar div:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+@keyframes lompat {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92);
+  }
+}
+
+.stButton > button {
+  background: linear-gradient(110deg, #d9427a, #e8743b);
+  color: #fff;
+}
+.stButton > button:hover {
+  transform: translateY(-3px) scale(1.04);
+  color: #fff;
+}
+[data-testid="stFileUploaderDropzone"] {
+  border: 2px dashed var(--ungu);
+  background: color-mix(in srgb, var(--ungu) 10%, transparent);
+}
+[data-testid="stImage"] img {
+  border-radius: 18px;
+}
+
+.papan {
+  border-color: var(--ochre);
+}
+.papan-judul {
+  background: linear-gradient(100deg, var(--ungu), var(--clay), #e8743b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.spesimen figure::before {
+  background: var(--clay);
+}
+.spesimen figure:nth-child(1) {
+  background: #ffe08a;
+}
+.spesimen figure:nth-child(2) {
+  background: #ffc1d0;
+}
+.spesimen figure:nth-child(3) {
+  background: #bde8fa;
+}
+.spesimen figure {
+  animation: ayun 3.5s ease-in-out infinite alternate;
+}
+@keyframes ayun {
+  to {
+    translate: 0 -14px;
+  }
+}
