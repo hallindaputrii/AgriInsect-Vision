@@ -48,102 +48,116 @@ def _render_history():
     if not history:
         st.caption("Belum ada riwayat. Lakukan klasifikasi untuk menyimpan hasil pertama.")
         return
-    top = st.columns([4, 1])
+    top = st.columns([4, 1], vertical_alignment="center")
     top[0].caption(f"{len(history)} riwayat terakhir · tersimpan selama sesi aplikasi")
-    if top[1].button("Hapus semua", key="clear_class_history", use_container_width=True):
+    if top[1].button("Hapus semua", key="clear_class_history", width="stretch"):
         st.session_state[HISTORY_KEY] = []
         st.rerun()
 
-    for number, item in enumerate(history):
-        with st.container(border=True):
-            left, right = st.columns([1, 4], gap="medium")
-            with left:
-                st.image(item["image"], use_container_width=True)
-            with right:
-                st.markdown(f"**{item['created_at']}** · {item['source']}")
-                st.caption(f"Mode model: {item['selection']}")
-                cols = st.columns(max(1, len(item['results'])))
-                for col, result in zip(cols, item["results"]):
-                    with col:
-                        st.markdown(f"**{result['model']}**")
-                        st.markdown(f"{result['predicted_label']} · **{pct(result['confidence'])}**")
-                        st.caption(f"Waktu: {result['elapsed_seconds']:.2f} detik")
-                        if result.get("correct") is True:
-                            st.success("Sesuai label asli")
-                        elif result.get("correct") is False:
-                            st.warning(f"Label asli: {result['true_class']}")
-                if len(item["results"]) == 2:
-                    best = max(item["results"], key=lambda x: x["confidence"])
-                    st.caption(f"Perbandingan: CNN dan ResNet50 · confidence tertinggi pada {best['model']} ({pct(best['confidence'])}).")
+    for start in range(0, len(history), 3):
+        for col, item in zip(st.columns(3, gap="medium"), history[start:start + 3]):
+            with col, st.container(border=True):
+                st.image(item["image"], width="stretch")
+                for result in item["results"]:
+                    tanda = {True: " ✓", False: " ✗"}.get(result.get("correct"), "")
+                    st.markdown(f"**{result['predicted_label']}** · {pct(result['confidence'])}{tanda}")
+                    st.caption(f"{result['model']} · {result['elapsed_seconds']:.2f} detik")
+                if item.get("true_class"):
+                    st.caption(f"Label asli: {item['true_class']}")
+                st.caption(item["created_at"])
 
 
-def _tampilkan(img, label, kinds, choice, with_cam, batas, alpha, true_cls=None):
-    img = img.convert("RGB")
+def _kosong():
+    st.markdown(
+        '<div style="border:2px dashed var(--rule);border-radius:20px;padding:4rem 1.5rem;text-align:center">'
+        '<div style="font:700 1.6rem var(--serif)">Hasil identifikasi muncul di sini</div>'
+        '<div style="color:var(--muted);margin-top:.5rem">Pilih atau unggah foto serangga di sebelah kiri.</div></div>',
+        unsafe_allow_html=True)
+
+
+def _hasil(img, label, kinds, choice, with_cam, batas, alpha, true_cls=None):
     arr = to_array(img)
     signature = hashlib.sha256(
         arr.tobytes() + choice.encode() + str(with_cam).encode() + str(true_cls).encode()
     ).hexdigest()
 
-    left, right = st.columns([1, 2.2], gap="large")
-    with left:
-        st.image(img, caption=label, use_container_width=True)
-        st.caption("Gambar masukan")
+    ringkasan = st.empty()
     results = []
-    with right:
-        st.markdown("### Hasil dan performa prediksi")
-        cols = st.columns(len(kinds), gap="medium")
-        for col, kind in zip(cols, kinds):
-            with col:
-                result = show_result(kind, arr, with_cam, true_cls, batas, alpha)
-                if result:
-                    results.append(result)
+    for col, kind in zip(st.columns(len(kinds), gap="medium"), kinds):
+        with col:
+            result = show_result(kind, arr, with_cam, true_cls, batas, alpha)
+            if result:
+                results.append(result)
 
+    if len(results) == 2:
+        a, b = results
+        if a["predicted_class"] == b["predicted_class"]:
+            ringkasan.success(f"Kedua model sepakat: **{a['predicted_label']}**")
+        else:
+            ringkasan.warning(f"Model berbeda pendapat: {a['model']} menebak **{a['predicted_label']}**, "
+                              f"{b['model']} menebak **{b['predicted_label']}**")
     if results:
         _save_history(img, label, choice, results, signature, true_cls)
 
 
-def render():
-    header("Klasifikasi", "Klasifikasi Gambar Serangga",
-           "Unggah foto, ambil foto, atau pilih gambar dari data test. Lihat prediksi, confidence, dan interpretasi Grad-CAM.")
-
-    choice = st.radio("Model yang digunakan", list(MODEL_KEYS), horizontal=True, key="classification_model_choice")
-    c1, c2, c3 = st.columns([2, 2, 1], vertical_alignment="center")
-    batas = c1.slider("Batas keyakinan", 0, 90, 50, 5, format="%d%%") / 100
-    alpha = c2.slider("Kekuatan warna Grad-CAM", 20, 80, 45, 5, format="%d%%") / 100
-    with_cam = c3.toggle("Tampilkan Grad-CAM (lebih lambat)", value=False, key="classification_gradcam")
-    kinds = MODEL_KEYS[choice]
-    mode = st.segmented_control("Sumber gambar", MODE, default=MODE[0], key="classification_source") or MODE[0]
-
+def _sumber(mode):
+    """Widget sumber gambar. Mengembalikan (gambar, keterangan, kelas_asli) atau None."""
     if mode == "Unggah gambar":
         file = st.file_uploader("Pilih gambar", type=["jpg", "jpeg", "png", "webp"], key="classification_upload")
-        if file:
-            _tampilkan(Image.open(file), file.name, kinds, choice, with_cam, batas, alpha)
-
-    elif mode == "Ambil foto":
-        st.caption("Arahkan kamera ke serangga dan usahakan objek terlihat jelas.")
+        return (Image.open(file), file.name, None) if file else None
+    if mode == "Ambil foto":
+        st.caption("Untuk kamera belakang di HP, pakai Unggah gambar lalu pilih Kamera.")
         foto = st.camera_input("Ambil foto", key="classification_camera")
-        if foto:
-            _tampilkan(Image.open(foto), "Foto kamera", kinds, choice, with_cam, batas, alpha)
+        return (Image.open(foto), "Foto kamera", None) if foto else None
 
-    else:
-        test_dir = C.SPLIT_DIR / "test"
-        if not test_dir.is_dir():
-            st.info("Folder data test belum ada. Jalankan `pdm run prepare`.")
-            _render_history()
-            return
-        cls = st.selectbox("Kelas gambar", ["Semua kelas"] + C.CLASSES,
-                           format_func=lambda x: x if x == "Semua kelas" else label_text(x), key="classification_test_class")
-        if st.button("Ambil gambar acak", key="classification_random_test") or "demo_path" not in st.session_state:
-            pool = C.CLASSES if cls == "Semua kelas" else [cls]
-            files = [p for c in pool for p in (test_dir / c).glob("*.jpg")]
-            if files:
-                chosen = random.choice(files)
-                st.session_state["demo_path"] = str(chosen)
-                st.session_state["demo_cls"] = chosen.parent.name
-        path = st.session_state.get("demo_path")
-        if path and Path(path).exists():
-            true_cls = st.session_state["demo_cls"]
-            _tampilkan(Image.open(path), f"Data test · kelas asli: {true_cls}", kinds, choice, with_cam, batas, alpha, true_cls)
+    test_dir = C.SPLIT_DIR / "test"
+    if not test_dir.is_dir():
+        st.info("Folder data test belum ada. Jalankan `pdm run prepare`.")
+        return None
+    cls = st.selectbox("Kelas gambar", ["Semua kelas"] + C.CLASSES,
+                       format_func=lambda x: x if x == "Semua kelas" else label_text(x), key="classification_test_class")
+    if st.button("Ambil gambar acak", key="classification_random_test", width="stretch") or "demo_path" not in st.session_state:
+        pool = C.CLASSES if cls == "Semua kelas" else [cls]
+        files = [p for c in pool for p in (test_dir / c).glob("*.jpg")]
+        if files:
+            chosen = random.choice(files)
+            st.session_state["demo_path"] = str(chosen)
+            st.session_state["demo_cls"] = chosen.parent.name
+    path = st.session_state.get("demo_path")
+    if path and Path(path).exists():
+        true_cls = st.session_state["demo_cls"]
+        return Image.open(path), f"Data test · kelas asli: {true_cls}", true_cls
+    return None
+
+
+def render():
+    header("Klasifikasi", "Klasifikasi Gambar Serangga",
+           "Unggah foto, ambil foto, atau pilih gambar dari data test. Lihat prediksi, keyakinan model, dan Grad-CAM.")
+
+    with st.container(border=True):
+        a, b = st.columns([3, 2], vertical_alignment="center")
+        choice = a.radio("Model yang digunakan", list(MODEL_KEYS), horizontal=True, key="classification_model_choice")
+        with_cam = b.toggle("Tampilkan Grad-CAM (lebih lambat)", value=False, key="classification_gradcam")
+        with st.expander("Pengaturan lanjutan"):
+            c1, c2 = st.columns(2)
+            batas = c1.slider("Batas keyakinan", 0, 90, 50, 5, format="%d%%") / 100
+            alpha = c2.slider("Kekuatan warna Grad-CAM", 20, 80, 45, 5, format="%d%%") / 100
+
+    left, right = st.columns([1, 1.9], gap="large")
+    with left:
+        st.markdown("### Foto serangga")
+        mode = st.segmented_control("Sumber gambar", MODE, default=MODE[0], key="classification_source",
+                                    label_visibility="collapsed") or MODE[0]
+        data = _sumber(mode)
+        if data:
+            img = data[0].convert("RGB")
+            st.image(img, caption=data[1], width="stretch")
+    with right:
+        st.markdown("### Hasil identifikasi")
+        if data:
+            _hasil(img, data[1], MODEL_KEYS[choice], choice, with_cam, batas, alpha, data[2])
+        else:
+            _kosong()
 
     st.divider()
     _render_history()
