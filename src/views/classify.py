@@ -85,7 +85,9 @@ def _hasil(img, label, kinds, choice, with_cam, batas, alpha, true_cls=None):
     results = []
     for col, kind in zip(st.columns(len(kinds), gap="medium"), kinds):
         with col:
-            result = show_result(kind, arr, with_cam, true_cls, batas, alpha)
+            # Tampilkan status proses di panel hasil selama inferensi berjalan.
+            with st.spinner(f"Sedang mengidentifikasi gambar dengan {kind.upper()}..."):
+                result = show_result(kind, arr, with_cam, true_cls, batas, alpha)
             if result:
                 results.append(result)
 
