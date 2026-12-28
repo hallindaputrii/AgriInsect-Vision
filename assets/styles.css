@@ -717,128 +717,71 @@ footer,
   }
 }
 
-/* ===== ceria: warna-warni, jalan di tema terang dan gelap ===== */
+/* ===== aksen AgriInsect: pink dan ungu, selaras dengan config.toml ===== */
 :root {
-  --accent: #12a675;
-  --ochre: #f29f05;
-  --clay: #f0567a;
-  --ungu: #7c5ce6;
-  --biru: #1fa5d8;
+  --accent: #D9427A;
+  --ochre: #8B6BD6;
+  --clay: #B94D82;
+  --ungu: #8B6BD6;
+  --biru: #6586C5;
 }
 [data-testid="stMain"] {
-  background:
-    radial-gradient(
-      30rem 22rem at 8% 6%,
-      rgba(255, 184, 0, 0.22),
-      transparent 70%
-    ),
-    radial-gradient(
-      32rem 24rem at 95% 18%,
-      rgba(240, 86, 122, 0.18),
-      transparent 70%
-    ),
-    radial-gradient(
-      34rem 26rem at 40% 98%,
-      rgba(31, 165, 216, 0.18),
-      transparent 70%
-    );
+  background-image:
+    radial-gradient(28rem 22rem at 5% 5%, rgba(217,66,122,.07), transparent 70%),
+    radial-gradient(30rem 24rem at 96% 15%, rgba(139,107,214,.08), transparent 72%);
 }
 [data-testid="stSidebar"] {
-  background: linear-gradient(175deg, #0e8f68, #1c6fa8 60%, #5b45b8);
+  background: linear-gradient(175deg, #302044, #21162f);
 }
 .stApp .page-title {
   color: #fff;
-  border: 0;
-  background: linear-gradient(110deg, #7c5ce6, #d9427a, #e8743b, #7c5ce6);
-  background-size: 300% 300%;
+  border-left: 6px solid #D9427A;
+  background: linear-gradient(110deg, #633B78, #A94E83, #754D9B);
+  background-size: 180% 180%;
 }
 .stApp h2,
 .stApp h3 {
-  background: linear-gradient(var(--clay), var(--ochre)) left center / 7px 1.3em
-    no-repeat;
+  background: linear-gradient(#D9427A, #8B6BD6) left center / 6px 1.3em no-repeat;
 }
-
 .card,
 .stat,
 .daftar div {
-  border: 0;
-  border-radius: 20px;
-  border-top: 6px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
-  animation: lompat 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  border-radius: 16px;
+  border-top: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 [data-testid="stColumn"]:nth-child(2) :is(.card, .stat),
 .daftar div:nth-child(2) {
-  border-top-color: var(--ochre);
-  background: color-mix(in srgb, var(--ochre) 15%, transparent);
+  border-top-color: var(--ungu);
+  background: color-mix(in srgb, var(--ungu) 9%, transparent);
 }
 [data-testid="stColumn"]:nth-child(3) :is(.card, .stat),
 .daftar div:nth-child(3) {
   border-top-color: var(--clay);
-  background: color-mix(in srgb, var(--clay) 13%, transparent);
+  background: color-mix(in srgb, var(--clay) 8%, transparent);
 }
-.daftar div:nth-child(4) {
-  border-top-color: var(--ungu);
-  background: color-mix(in srgb, var(--ungu) 15%, transparent);
-}
-.daftar div:nth-child(5) {
-  border-top-color: var(--biru);
-  background: color-mix(in srgb, var(--biru) 15%, transparent);
-}
-.card:hover,
-.stat:hover,
-.daftar div:hover {
-  transform: translateY(-6px) rotate(-1deg);
-}
-@keyframes lompat {
-  from {
-    opacity: 0;
-    transform: translateY(26px) scale(0.92);
-  }
-}
-
 .stButton > button {
-  background: linear-gradient(110deg, #d9427a, #e8743b);
+  background: linear-gradient(110deg, #D9427A, #8B6BD6);
   color: #fff;
 }
 .stButton > button:hover {
-  transform: translateY(-3px) scale(1.04);
   color: #fff;
+  border-color: transparent;
 }
 [data-testid="stFileUploaderDropzone"] {
-  border: 2px dashed var(--ungu);
-  background: color-mix(in srgb, var(--ungu) 10%, transparent);
+  border: 1.5px dashed var(--ungu);
+  background: color-mix(in srgb, var(--ungu) 6%, transparent);
 }
-[data-testid="stImage"] img {
-  border-radius: 18px;
+.page-title::after {
+  opacity: .9;
 }
-
-.papan {
-  border-color: var(--ochre);
-}
-.papan-judul {
-  background: linear-gradient(100deg, var(--ungu), var(--clay), #e8743b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.spesimen figure::before {
-  background: var(--clay);
-}
-.spesimen figure:nth-child(1) {
-  background: #ffe08a;
-}
-.spesimen figure:nth-child(2) {
-  background: #ffc1d0;
-}
-.spesimen figure:nth-child(3) {
-  background: #bde8fa;
-}
-.spesimen figure {
-  animation: ayun 3.5s ease-in-out infinite alternate;
-}
-@keyframes ayun {
-  to {
-    translate: 0 -14px;
+@media (prefers-reduced-motion: reduce) {
+  .page-title,
+  .spesimen figure,
+  .block-container,
+  .stat,
+  .card {
+    animation: none !important;
+    transition: none !important;
   }
 }
