@@ -427,3 +427,16 @@ footer,
 .st-key-foto [data-testid="stButtonGroup"] > div {
   flex-wrap: wrap;
 }
+
+/* jarak teks di galeri */
+.plate-name {
+  margin: 0.35rem 0 0.5rem;
+}
+.plate {
+  margin-top: 0.55rem;
+  margin-bottom: 1rem;
+}
+/* menu samping yang ditutup harus benar-benar hilang */
+[data-testid="stSidebar"][aria-expanded="false"] {
+  min-width: 0 !important;
+}
