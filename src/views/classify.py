@@ -143,16 +143,24 @@ def render():
             batas = c1.slider("Batas keyakinan", 0, 90, 50, 5, format="%d%%") / 100
             alpha = c2.slider("Kekuatan warna Grad-CAM", 20, 80, 45, 5, format="%d%%") / 100
 
-    left, right = st.columns([1, 1.9], gap="large")
-    with left:
+    left, right = st.columns([1.15, 1.85], gap="large")
+    with left, st.container(key="foto"):
         st.markdown("### Foto serangga")
         mode = st.segmented_control("Sumber gambar", MODE, default=MODE[0], key="classification_source",
                                     label_visibility="collapsed") or MODE[0]
         data = _sumber(mode)
         if data:
-            img = data[0].convert("RGB")
+            data = (data[0].convert("RGB"), data[1], data[2])
+            st.session_state["foto_terakhir"] = data
+        elif "foto_terakhir" in st.session_state:  # kembali dari halaman lain
+            data = st.session_state["foto_terakhir"]
+            if st.button("Hapus foto ini", key="hapus_foto", width="stretch"):
+                del st.session_state["foto_terakhir"]
+                st.rerun()
+        if data:
+            img = data[0]
             st.image(img, caption=data[1], width="stretch")
-    with right:
+    with right, st.container(key="hasil"):
         st.markdown("### Hasil identifikasi")
         if data:
             _hasil(img, data[1], MODEL_KEYS[choice], choice, with_cam, batas, alpha, data[2])

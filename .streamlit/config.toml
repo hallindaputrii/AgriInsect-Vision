@@ -1,14 +1,14 @@
 [theme.light]
-primaryColor = "#D9427A"
-backgroundColor = "#FFFBF2"
-secondaryBackgroundColor = "#FFF0D6"
-textColor = "#26213A"
+primaryColor = "#2E5A3B"
+backgroundColor = "#F6F1E3"
+secondaryBackgroundColor = "#EAE3CF"
+textColor = "#1F2A24"
 
 [theme.dark]
-primaryColor = "#FF7A9C"
-backgroundColor = "#171428"
-secondaryBackgroundColor = "#241F3D"
-textColor = "#F4F0FF"
+primaryColor = "#7CBF9B"
+backgroundColor = "#131E18"
+secondaryBackgroundColor = "#1C2B22"
+textColor = "#E9EDE8"
 
 [server]
 maxUploadSize = 10

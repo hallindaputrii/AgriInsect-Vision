@@ -20,13 +20,18 @@ st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 halaman = st.navigation(
     [
-        st.Page(home.render, title="Beranda", url_path="beranda", default=True),
-        st.Page(classify.render, title="Klasifikasi", url_path="klasifikasi"),
-        st.Page(performance.render, title="Performa model", url_path="performa"),
-        st.Page(errors.render, title="Analisis kesalahan", url_path="kesalahan"),
-        st.Page(encyclopedia.render, title="Ensiklopedia", url_path="ensiklopedia"),
-        st.Page(dataset.render, title="Dataset", url_path="dataset"),
+        st.Page(home.render, title="Beranda", icon=":material/home:", url_path="beranda", default=True),
+        st.Page(classify.render, title="Klasifikasi", icon=":material/photo_camera:", url_path="klasifikasi"),
+        st.Page(performance.render, title="Performa model", icon=":material/monitoring:", url_path="performa"),
+        st.Page(errors.render, title="Analisis kesalahan", icon=":material/search:", url_path="kesalahan"),
+        st.Page(encyclopedia.render, title="Ensiklopedia", icon=":material/menu_book:", url_path="ensiklopedia"),
+        st.Page(dataset.render, title="Dataset", icon=":material/photo_library:", url_path="dataset"),
     ],
     position="sidebar",
 )
+# pilihan di halaman Klasifikasi tetap diingat saat berpindah halaman
+for kunci in ("classification_model_choice", "classification_gradcam", "classification_source"):
+    if kunci in st.session_state:
+        st.session_state[kunci] = st.session_state[kunci]
+
 halaman.run()

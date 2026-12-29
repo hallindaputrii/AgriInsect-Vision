@@ -98,13 +98,13 @@ def render():
     _hero()
 
     acc, total = _angka()
-    stat_rows = st.columns(2, gap="large")
-    with stat_rows[0]:
-        stat("Gambar dipakai", f"{total:,}".replace(",", ".") if total else "-", "setelah dibersihkan")
-        stat("CNN Baseline", pct(acc["cnn"]) if acc.get("cnn") is not None else "-", "akurasi di data test")
-    with stat_rows[1]:
-        stat("Jenis serangga", str(C.NUM_CLASSES), "penyerbuk, predator, dan hama")
-        stat("ResNet50", pct(acc["resnet50"]) if acc.get("resnet50") is not None else "-", "akurasi di data test")
+    angka = (("Gambar dipakai", f"{total:,}".replace(",", ".") if total else "-", "setelah dibersihkan"),
+             ("Jenis serangga", str(C.NUM_CLASSES), "penyerbuk, predator, hama"),
+             ("CNN Baseline", pct(acc["cnn"]) if acc.get("cnn") is not None else "-", "akurasi data test"),
+             ("ResNet50", pct(acc["resnet50"]) if acc.get("resnet50") is not None else "-", "akurasi data test"))
+    for col, (nama, nilai, ket) in zip(st.columns(4, gap="medium"), angka):
+        with col:
+            stat(nama, nilai, ket)
 
     _galeri()
 

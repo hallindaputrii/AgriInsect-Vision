@@ -1,7 +1,7 @@
 true,pred,count
+butterfly,ladybugs,2
 beetle,fly,1
 beetle,ladybugs,1
-butterfly,ladybugs,1
 fly,dragonfly,1
 ladybugs,fly,1
 mantis,dragonfly,1
