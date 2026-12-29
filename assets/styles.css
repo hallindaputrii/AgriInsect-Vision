@@ -440,3 +440,10 @@ footer,
 [data-testid="stSidebar"][aria-expanded="false"] {
   min-width: 0 !important;
 }
+/* menu samping: lebar hanya berlaku saat terbuka */
+[data-testid="stSidebar"][aria-expanded="false"] {
+  min-width: 0 !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  border: 0 !important;
+}
